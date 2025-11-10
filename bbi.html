@@ -1,0 +1,115 @@
+<<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="utf-8">
+  <title>html sayt</title>
+  <style>
+    body {
+      font-family: 'Vazir', sans-serif;
+      background-color: #e3f2fd;
+      color: #333;
+      text-align: center;
+      direction: ltr;
+      padding: 40px;
+      transition: background-color 0.5s, color 0.5s;
+    }
+
+    #clock {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: rgba(0,120,215,0.9);
+      color: white;
+      padding: 20px 30px;
+      border-radius: 16px;
+      font-size: 29px;
+      font-weight: bold;
+      box-shadow: 0 0 12px rgba(0,0,0,0.3);
+    }
+
+    h1 { color: #00bcd4; text-shadow: 3px 3px 10px rgba(0,0,0,0.2); }
+    p { font-size: 22px; margin-top: 12px; }
+
+    .btn {
+      display: inline-block;
+      margin: 12px;
+      padding: 15px 30px;
+      background-color: #0078d7;
+      color: white;
+      text-decoration: none;
+      border: none;
+      border-radius: 15px;
+      cursor: pointer;
+      font-size: 20px;
+      transition: all 0.3s ease;
+    }
+    .btn:hover { background-color: #005a9e; transform: scale(1.1); }
+
+    img {
+      width: 250px;
+      border-radius: 23px;
+      margin-top: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      transition: 0.3s;
+    }
+    img:hover { transform: rotate(3deg) scale(1.05); }
+
+    #message {
+      font-size: 20px;
+      margin-top: 25px;
+      color: #0078d7;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="clock">00:00:00</div>
+  <h1>سلام من یاسین هستم</h1>
+  <p>به سایت خفن من خوش اومدی</p>
+  <img src="https://picsum.photos/250" alt="عکس نمونه">
+  <p>این سایت خفن با زحمت های من ساخته شده است، ممنون</p>
+
+  <button class="btn" onclick="changeColor()">تغییر رنگ پس زمینه</button>
+  <button class="btn" onclick="showMessage()">جمله انگیزشی نشون بده</button>
+  <a href="https://google.com" class="btn" target="_blank">گوگل</a>
+
+  <div id="message"></div>
+
+  <script>
+    // تغییر رنگ تصادفی
+    function changeColor() {
+      const colors = ["#f0f8ff","#ffe4e1","#e6ffe6","#fffacd","#d1f7ff","#ffebcd","#e0ffff"];
+      const randomColor = colors[Math.floor(Math.random()*colors.length)];
+      document.body.style.backgroundColor = randomColor;
+    }
+
+    // آرایه جملات انگیزشی
+    const messages = [
+      "تو فوق العاده ای",
+      "هیچوقت از یادگیری دست نکش",
+      "دنیا منتظر خلاقیت تویه",
+      "هر اشتباه یه قدم برای موفقیته",
+      "تو داری عالی پیش میری",
+      "با قدرت ادامه بده"
+    ];
+
+    function showMessage() {
+      const randomMessage = messages[Math.floor(Math.random()*messages.length)];
+      document.getElementById("message").innerText = randomMessage;
+    }
+
+    function updateClock() {
+      const now = new Date();
+      const h = String(now.getHours()).padStart(2,"0");
+      const m = String(now.getMinutes()).padStart(2,"0");
+      const s = String(now.getSeconds()).padStart(2,"0");
+      document.getElementById("clock").innerText = `${h}:${m}:${s}`;
+    }
+
+    setInterval(updateClock,1000);
+    updateClock();
+  </script>
+</body>
+</html>
